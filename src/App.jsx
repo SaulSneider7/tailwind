@@ -1,3 +1,5 @@
+//npm install react-router-dom
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
@@ -8,14 +10,17 @@ import Formulario from './components/formulario'
 import Perfil from './components/perfil'
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
     <>
+    <BrowserRouter>
       <Navbar />
-      <Perfil />
-      <Producto />
-      <Formulario />
+      <Routes>
+        <Route path="/" element={<Perfil />} />
+        <Route path="/producto" element={<Producto />} />
+        <Route path="/contacto" element={<Formulario />} />
+        <Route path="/perfil" element={<Perfil />} />
+      </Routes>
+    </BrowserRouter>
     </>
   )
 }
